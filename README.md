@@ -8,7 +8,7 @@ Automated appointment availability monitor for **Świąteczna Pracownia LEGO®**
 Instead of fragile browser scraping, this monitor queries **Appointedd's own GraphQL API** (`https://graphql.services.appointedd.com`) used by the booking widget:
 
 1. **`GetBookingToolData`** resolves the widget (`6af497ce58a51703b9fb8202`), organisation (`6af491d258a51703b9fb80ae`), services, and default duration (`60 min`).
-2. **`GetOrganisationAvailability`** queries both `availabilityDates` and `availabilityIntervals` for **December 4–6, 2026** (`Europe/Warsaw`), parsing both **`AvailableInterval`** and **`GroupBookingInterval`** (including `remainingSpaces`).
+2. **`GetOrganisationAvailability`** queries both `availabilityDates` and `availabilityIntervals` for **December 5–6, 2026** (`Europe/Warsaw`), parsing both **`AvailableInterval`** and **`GroupBookingInterval`** (including `remainingSpaces`).
 3. **Self-healing Access-Token**: if Appointedd ever rotates the public widget `Access-Token`, the client automatically extracts the fresh token from `https://booking-tools.appointedd.com/widget/<widget_id>`.
 4. **Smart Deduplication (`data/slots_state.json` on orphan `state` branch)**:
    - Sends an instant **Telegram alert** whenever a new slot opens, a previously booked slot reopens, or `remainingSpaces` increases on an existing slot.
@@ -23,7 +23,7 @@ Configure in **Settings → Secrets and variables → Actions**:
 - `TELEGRAM_CHAT_ID` — Your numeric Telegram Chat ID (or comma-separated IDs)
 
 Optional Repository Variables:
-- `DATE_FROM` (default: `2026-12-04`)
+- `DATE_FROM` (default: `2026-12-05`)
 - `DATE_TO` (default: `2026-12-06`)
 - `TIMEZONE` (default: `Europe/Warsaw`)
 - `MIN_SPACES` (default: `1`)

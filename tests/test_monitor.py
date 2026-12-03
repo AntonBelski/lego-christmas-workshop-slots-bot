@@ -198,3 +198,48 @@ def test_diff_slots_new_unchanged_increased_and_reopened() -> None:
     assert "05.12.2026" in msg
     assert "10:00–11:00" in msg
     assert "2 spots" in msg
+
+
+def test_filter_excludes_dec_4_when_date_from_is_dec_5() -> None:
+    payload = {
+        "data": {
+            "organisation": {
+                "_id": "6af491d258a51703b9fb80ae",
+                "availabilityDates": [
+                    {"date": "2026-12-04T00:00:00.000Z"},
+                    {"date": "2026-12-05T00:00:00.000Z"},
+                    {"date": "2026-12-06T00:00:00.000Z"},
+                ],
+                "availabilityIntervals": [
+                    {
+                        "__typename": "AvailableInterval",
+                        "start": "2026-12-04T14:00:00.000Z",
+                        "end": "2026-12-04T15:00:00.000Z",
+                        "remainingSpaces": 3,
+                    },
+                    {
+                        "__typename": "AvailableInterval",
+                        "start": "2026-12-05T09:00:00.000Z",
+                        "end": "2026-12-05T10:00:00.000Z",
+                        "remainingSpaces": 2,
+                    },
+                    {
+                        "__typename": "GroupBookingInterval",
+                        "start": "2026-12-06T12:00:00.000Z",
+                        "end": "2026-12-06T13:00:00.000Z",
+                        "remainingSpaces": 1,
+                        "booking": {"_id": "bk_dec6", "remainingSpaces": 1},
+                    },
+                ],
+            }
+        }
+    }
+
+    slots, _ = parse_availability_response(
+        payload=payload,
+        service=SAMPLE_SERVICE,
+        date_from=date(2026, 12, 5),
+        date_to=date(2026, 12, 6),
+        tz_name="Europe/Warsaw",
+    )
+    assert [s.start_local.date() for s in slots] == [date(2026, 12, 5), date(2026, 12, 6)]

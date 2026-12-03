@@ -37,7 +37,7 @@ def load_settings() -> Settings:
             "APPOINTEDD_BOOKING_URL",
             "https://swiateczna-pracownia.appointedd.com/booking-widget/6af497ce58a51703b9fb8202",
         ).strip(),
-        date_from=date.fromisoformat(os.getenv("DATE_FROM", "2026-12-04").strip()),
+        date_from=date.fromisoformat(os.getenv("DATE_FROM", "2026-12-05").strip()),
         date_to=date.fromisoformat(os.getenv("DATE_TO", "2026-12-06").strip()),
         timezone=os.getenv("TIMEZONE", "Europe/Warsaw").strip(),
         min_spaces=max(1, int(os.getenv("MIN_SPACES", "1"))),
